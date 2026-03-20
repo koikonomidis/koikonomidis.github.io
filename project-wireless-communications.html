@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>K. Oikonomidis | Wireless Communication Systems</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;family=Inter:wght@100..900&amp;family=Space+Grotesk:wght@300..700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-primary-fixed-variant": "#00513c",
+              "outline-variant": "#3b4a3d",
+              "secondary-fixed-dim": "#c8c6c5",
+              "secondary-fixed": "#e5e2e1",
+              "primary": "#58ffc9",
+              "on-tertiary": "#002e69",
+              "surface-container-lowest": "#0d0f0e",
+              "background": "#121413",
+              "primary-fixed-dim": "#00e1ab",
+              "primary-container": "#00e3ac",
+              "surface-container-low": "#1a1c1b",
+              "surface-dim": "#121413",
+              "primary-fixed": "#36ffc4",
+              "tertiary-container": "#b0c8ff",
+              "inverse-on-surface": "#2f3130",
+              "surface-tint": "#00e1ab",
+              "on-primary-container": "#006047",
+              "on-error": "#690005",
+              "outline": "#859585",
+              "error": "#ffb4ab",
+              "tertiary": "#dae4ff",
+              "tertiary-fixed": "#d8e2ff",
+              "on-surface": "#e2e3e0",
+              "error-container": "#93000a",
+              "on-secondary-fixed": "#1c1b1b",
+              "on-tertiary-fixed-variant": "#004493",
+              "surface-variant": "#333534",
+              "on-primary-fixed": "#002116",
+              "inverse-primary": "#006c50",
+              "on-secondary-fixed-variant": "#474746",
+              "surface-container-high": "#282a29",
+              "surface": "#121413",
+              "on-background": "#e2e3e0",
+              "on-secondary": "#313030",
+              "on-tertiary-container": "#0050ac",
+              "on-surface-variant": "#bacbb9",
+              "on-secondary-container": "#b7b5b4",
+              "tertiary-fixed-dim": "#adc6ff",
+              "on-primary": "#003828",
+              "on-tertiary-fixed": "#001a41",
+              "secondary-container": "#474746",
+              "surface-container-highest": "#333534",
+              "on-error-container": "#ffdad6",
+              "surface-bright": "#383a38",
+              "secondary": "#c8c6c5",
+              "inverse-surface": "#e2e3e0",
+              "surface-container": "#1e201f"
+            },
+            fontFamily: {
+              "headline": ["Newsreader", "serif"],
+              "body": ["Inter", "sans-serif"],
+              "label": ["Space Grotesk", "monospace"]
+            },
+            borderRadius: {"DEFAULT": "0px", "lg": "0px", "xl": "0px", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #121413;
+            background-image: radial-gradient(circle at 2px 2px, rgba(59, 74, 61, 0.05) 1px, transparent 0);
+            background-size: 40px 40px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body selection:bg-primary selection:text-on-primary">
+
+<!-- Navigation -->
+<nav class="fixed top-0 w-full flex justify-between items-center px-8 py-4 max-w-none bg-[#121413]/70 backdrop-blur-xl z-50">
+<div class="font-['Newsreader'] italic text-2xl text-[#58ffc9]">K.OIKONOMIDIS</div>
+<div class="hidden md:flex items-center space-x-12">
+<a class="text-slate-400 font-['Space_Grotesk'] uppercase text-xs tracking-widest hover:text-[#58ffc9] transition-colors duration-150" href="index.html">Home</a>
+<a class="text-[#58ffc9] border-b border-[#58ffc9] pb-1 font-['Space_Grotesk'] uppercase text-xs tracking-widest" href="projects_list.html">Projects</a>
+<a class="text-slate-400 font-['Space_Grotesk'] uppercase text-xs tracking-widest hover:text-[#58ffc9] transition-colors duration-150" href="projects_list.html#reviews">Reviews</a>
+<a class="text-slate-400 font-['Space_Grotesk'] uppercase text-xs tracking-widest hover:text-[#58ffc9] transition-colors duration-150" href="index.html#contact">Contact</a>
+</div>
+<div class="relative group">
+<button class="bg-primary text-on-primary px-6 py-2 font-label text-xs uppercase tracking-widest font-bold scale-100 active:scale-95 transition-transform flex items-center gap-2">
+    Download CV
+    <span class="material-symbols-outlined text-sm">expand_more</span>
+</button>
+<div class="absolute right-0 top-full mt-1 hidden group-hover:flex flex-col bg-surface-container-high border border-outline-variant/20 shadow-xl min-w-[160px] z-50">
+    <a href="projectPDFs/CV_OikonomidisK_greek.pdf" target="_blank" class="px-5 py-3 font-label text-xs uppercase tracking-widest text-on-surface hover:bg-primary hover:text-on-primary transition-colors">Ελληνικά</a>
+    <a href="docs/CV_Oikonomidis_EN.pdf" target="_blank" class="px-5 py-3 font-label text-xs uppercase tracking-widest text-on-surface hover:bg-primary hover:text-on-primary transition-colors">English</a>
+</div>
+</div>
+</nav>
+
+<main class="pt-32 pb-24 px-6 md:px-12 lg:px-24 max-w-7xl mx-auto">
+
+<!-- Hero Header -->
+<header class="mb-24 flex flex-col md:flex-row md:items-end justify-between gap-8">
+<div class="max-w-3xl">
+<span class="font-label text-primary text-sm uppercase tracking-[0.3em] mb-4 block">Case Study // 003</span>
+<h1 class="font-headline text-5xl md:text-7xl font-light tracking-tight text-on-surface leading-[1.1]">
+                    Wireless Communication Systems — <span class="italic font-normal">Physical Layer Simulation &amp; Analysis</span>
+</h1>
+</div>
+<div class="flex flex-col items-start md:items-end font-label text-xs uppercase tracking-widest text-outline">
+<span class="text-on-surface-variant mb-1">Course</span>
+<span class="text-on-surface mb-4">Wireless Communications</span>
+<span class="text-on-surface-variant mb-1">Status</span>
+<span class="text-primary">Completed — 5 Reports</span>
+</div>
+</header>
+
+<!-- Content Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24">
+
+<!-- Left Column: Main Content -->
+<div class="lg:col-span-7 space-y-16">
+
+<section>
+<h2 class="font-headline text-3xl mb-8 text-on-surface">Project Overview</h2>
+<div class="space-y-6 text-on-surface-variant leading-relaxed">
+<p>
+    This project series, completed during the Winter 2025 semester as part of the Wireless Communications course at the Technical University of Crete, covers the simulation and analysis of the physical layer (PHY) of wireless telecommunication systems. The work spans five separate technical reports, each addressing a fundamental aspect of modern wireless communication.
+</p>
+<p>
+    The entire project was implemented in MATLAB, with each report including full simulation code, BER (Bit Error Rate) performance diagrams, and detailed analytical discussion. The topics progress from basic channel modeling through advanced multi-antenna architectures and multi-user access techniques.
+</p>
+</div>
+</section>
+
+<!-- 5 Report Cards -->
+<section>
+<h2 class="font-headline text-3xl mb-8 text-on-surface">Reports Overview</h2>
+<div class="space-y-6">
+
+<!-- Report 1 -->
+<div class="bg-surface-container-low p-8 border-l-2 border-primary/30 hover:bg-surface-container-high transition-colors">
+<div class="flex justify-between items-start mb-4">
+<span class="font-label text-[10px] text-primary bg-primary/10 px-3 py-1 tracking-widest uppercase">Report 01</span>
+<a href="projectPDFs/TelecommunicationProject/RayleighFlatFadingChannels.pdf" target="_blank" class="font-label text-[10px] text-on-surface bg-surface-container-highest px-4 py-2 uppercase tracking-widest hover:bg-primary hover:text-on-primary transition-colors">View PDF &rarr;</a>
+</div>
+<h3 class="font-headline text-2xl italic mb-3">Rayleigh Flat Fading Channels</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">Modeling and simulation of Rayleigh flat fading and block fading wireless channels. Analysis of the statistical properties of the channel, impact on signal quality, and BER performance comparison against AWGN channels.</p>
+<div class="flex flex-wrap gap-2 mt-4">
+<span class="font-label text-[10px] text-slate-500 uppercase tracking-tighter">Rayleigh Fading</span>
+<span class="text-slate-700">&bull;</span>
+<span class="font-label text-[10px] text-slate-500 uppercase tracking-tighter">Flat Fading</span>
+<span class="text-slate-700">&bull;</span>
+<span class="font-label text-[10px] text-slate-500 uppercase tracking-tighter">Block Fading</span>
+<span class="text-slate-700">&bull;</span>
+<span class="font-label text-[10px] text-slate-500 uppercase tracking-tighter">BER Analysis</span>
+</div>
+</div>
+
+<!-- Report 2 -->
+<div class="bg-surface-container-low p-8 border-l-2 border-primary/30 hover:bg-surface-container-high transition-colors">
+<div class="flex justify-between items-start mb-4">
+<span class="font-label text-[10px] text-primary bg-primary/10 px-3 py-1 tracking-widest uppercase">Report 02</span>
+<a href="projectPDFs/TelecommunicationProject/DiversityAndSpatialMultiplexing.pdf" target="_blank" class="font-label text-[10px] text-on-surface bg-surface-container-highest px-4 py-2 uppercase tracking-widest hover:bg-primary hover:text-on-primary transition-colors">View PDF &rarr;</a>
+</div>
+<h3 class="font-headline text-2xl italic mb-3">Diversity &amp; Spatial Multiplexing</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">Simulation of MIMO and SIMO antenna architectures with diversity techniques including Maximum Ratio Combining (MRC) and Equal Gain Combining (EGC). Performance evaluation of spatial multiplexing for throughput enhancement.</p>
+<div class="flex flex-wrap gap-2 mt-4">
+<span class="font-label text-[10px] text-slate-500 uppercase tracking-tighter">MIMO</span>
+<span class="text-slate-700">&bull;</span>
+<span class="font-label text-[10px] text-slate-500 uppercase tracking-tighter">SIMO</span>
+<span class="text-slate-700">&bull;</span>
+<span class="font-label text-[10px] text-slate-500 uppercase tracking-tighter">MRC</span>
+<span class="text-slate-700">&bull;</span>
+<span class="font-label text-[10px] text-slate-500 uppercase tracking-tighter">EGC</span>
+</div>
+</div>
+
+<!-- Report 3 -->
+<div class="bg-surface-container-low p-8 border-l-2 border-primary/30 hover:bg-surface-container-high transition-colors">
+<div class="flex justify-between items-start mb-4">
+<span class="font-label text-[10px] text-primary bg-primary/10 px-3 py-1 tracking-widest uppercase">Report 03</span>
+<a href="projectPDFs/TelecommunicationProject/ChannelEstimationEqualization.pdf" target="_blank" class="font-label text-[10px] text-on-surface bg-surface-container-highest px-4 py-2 uppercase tracking-widest hover:bg-primary hover:text-on-primary transition-colors">View PDF &rarr;</a>
+</div>
+<h3 class="font-headline text-2xl italic mb-3">Channel Estimation &amp; Equalization</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">Implementation of Least Squares (LS) and Zero Forcing channel estimation techniques. Analysis of equalization methods for mitigating inter-symbol interference (ISI) in frequency-selective channels.</p>
+<div class="flex flex-wrap gap-2 mt-4">
+<span class="font-label text-[10px] text-slate-500 uppercase tracking-tighter">LS Estimation</span>
+<span class="text-slate-700">&bull;</span>
+<span class="font-label text-[10px] text-slate-500 uppercase tracking-tighter">Zero Forcing</span>
+<span class="text-slate-700">&bull;</span>
+<span class="font-label text-[10px] text-slate-500 uppercase tracking-tighter">Equalization</span>
+</div>
+</div>
+
+<!-- Report 4 -->
+<div class="bg-surface-container-low p-8 border-l-2 border-primary/30 hover:bg-surface-container-high transition-colors">
+<div class="flex justify-between items-start mb-4">
+<span class="font-label text-[10px] text-primary bg-primary/10 px-3 py-1 tracking-widest uppercase">Report 04</span>
+<a href="projectPDFs/TelecommunicationProject/CFO.pdf" target="_blank" class="font-label text-[10px] text-on-surface bg-surface-container-highest px-4 py-2 uppercase tracking-widest hover:bg-primary hover:text-on-primary transition-colors">View PDF &rarr;</a>
+</div>
+<h3 class="font-headline text-2xl italic mb-3">Carrier Frequency Offset (CFO) Synchronization</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">Study and simulation of carrier frequency offset effects on OFDM systems. Implementation of CFO estimation and correction algorithms to maintain synchronization between transmitter and receiver.</p>
+<div class="flex flex-wrap gap-2 mt-4">
+<span class="font-label text-[10px] text-slate-500 uppercase tracking-tighter">CFO</span>
+<span class="text-slate-700">&bull;</span>
+<span class="font-label text-[10px] text-slate-500 uppercase tracking-tighter">OFDM</span>
+<span class="text-slate-700">&bull;</span>
+<span class="font-label text-[10px] text-slate-500 uppercase tracking-tighter">Synchronization</span>
+</div>
+</div>
+
+<!-- Report 5 -->
+<div class="bg-surface-container-low p-8 border-l-2 border-primary/30 hover:bg-surface-container-high transition-colors">
+<div class="flex justify-between items-start mb-4">
+<span class="font-label text-[10px] text-primary bg-primary/10 px-3 py-1 tracking-widest uppercase">Report 05</span>
+<a href="projectPDFs/TelecommunicationProject/CDMA.pdf" target="_blank" class="font-label text-[10px] text-on-surface bg-surface-container-highest px-4 py-2 uppercase tracking-widest hover:bg-primary hover:text-on-primary transition-colors">View PDF &rarr;</a>
+</div>
+<h3 class="font-headline text-2xl italic mb-3">DS-CDMA Multi-Access</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">Implementation and analysis of Direct-Sequence Code Division Multiple Access (DS-CDMA) systems. Evaluation of multi-user interference, spreading codes, and system capacity under varying user loads.</p>
+<div class="flex flex-wrap gap-2 mt-4">
+<span class="font-label text-[10px] text-slate-500 uppercase tracking-tighter">DS-CDMA</span>
+<span class="text-slate-700">&bull;</span>
+<span class="font-label text-[10px] text-slate-500 uppercase tracking-tighter">Spreading Codes</span>
+<span class="text-slate-700">&bull;</span>
+<span class="font-label text-[10px] text-slate-500 uppercase tracking-tighter">Multi-User</span>
+</div>
+</div>
+
+</div>
+</section>
+</div>
+
+<!-- Right Column: Sidebar -->
+<aside class="lg:col-span-5 space-y-12">
+
+<!-- Quick Downloads -->
+<div class="bg-surface-container-low p-10">
+<div class="flex items-center gap-3 mb-8">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">description</span>
+<h3 class="font-headline text-2xl italic">All Reports</h3>
+</div>
+<div class="space-y-3">
+<a href="projectPDFs/TelecommunicationProject/RayleighFlatFadingChannels.pdf" target="_blank" class="group flex justify-between items-center py-3 border-b border-outline-variant/10 hover:border-primary/30 transition-colors">
+<span class="font-label text-xs uppercase tracking-widest text-on-surface group-hover:text-primary transition-colors">01 — Rayleigh Fading</span>
+<span class="material-symbols-outlined text-outline text-sm group-hover:text-primary transition-colors">download</span>
+</a>
+<a href="projectPDFs/TelecommunicationProject/DiversityAndSpatialMultiplexing.pdf" target="_blank" class="group flex justify-between items-center py-3 border-b border-outline-variant/10 hover:border-primary/30 transition-colors">
+<span class="font-label text-xs uppercase tracking-widest text-on-surface group-hover:text-primary transition-colors">02 — Diversity &amp; MIMO</span>
+<span class="material-symbols-outlined text-outline text-sm group-hover:text-primary transition-colors">download</span>
+</a>
+<a href="projectPDFs/TelecommunicationProject/ChannelEstimationEqualization.pdf" target="_blank" class="group flex justify-between items-center py-3 border-b border-outline-variant/10 hover:border-primary/30 transition-colors">
+<span class="font-label text-xs uppercase tracking-widest text-on-surface group-hover:text-primary transition-colors">03 — Channel Estimation</span>
+<span class="material-symbols-outlined text-outline text-sm group-hover:text-primary transition-colors">download</span>
+</a>
+<a href="projectPDFs/TelecommunicationProject/CFO.pdf" target="_blank" class="group flex justify-between items-center py-3 border-b border-outline-variant/10 hover:border-primary/30 transition-colors">
+<span class="font-label text-xs uppercase tracking-widest text-on-surface group-hover:text-primary transition-colors">04 — CFO Synchronization</span>
+<span class="material-symbols-outlined text-outline text-sm group-hover:text-primary transition-colors">download</span>
+</a>
+<a href="projectPDFs/TelecommunicationProject/CDMA.pdf" target="_blank" class="group flex justify-between items-center py-3 border-b border-outline-variant/10 hover:border-primary/30 transition-colors">
+<span class="font-label text-xs uppercase tracking-widest text-on-surface group-hover:text-primary transition-colors">05 — DS-CDMA</span>
+<span class="material-symbols-outlined text-outline text-sm group-hover:text-primary transition-colors">download</span>
+</a>
+</div>
+</div>
+
+<!-- Technologies -->
+<div class="space-y-8">
+<div>
+<h5 class="font-label text-[10px] uppercase tracking-widest text-primary mb-4">Tools &amp; Technologies</h5>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-surface-container-high text-on-surface-variant text-[10px] font-label uppercase tracking-wider">MATLAB</span>
+<span class="px-3 py-1 bg-surface-container-high text-on-surface-variant text-[10px] font-label uppercase tracking-wider">Signal Processing</span>
+<span class="px-3 py-1 bg-surface-container-high text-on-surface-variant text-[10px] font-label uppercase tracking-wider">BER Simulation</span>
+<span class="px-3 py-1 bg-surface-container-high text-on-surface-variant text-[10px] font-label uppercase tracking-wider">OFDM</span>
+<span class="px-3 py-1 bg-surface-container-high text-on-surface-variant text-[10px] font-label uppercase tracking-wider">MIMO Systems</span>
+</div>
+</div>
+
+<div>
+<h5 class="font-label text-[10px] uppercase tracking-widest text-primary mb-4">Topics Covered</h5>
+<ul class="space-y-4 font-label text-xs uppercase tracking-widest">
+<li class="flex justify-between border-b border-outline-variant/10 pb-2">
+<span class="text-on-surface-variant">Channel Modeling</span>
+<span class="text-on-surface">Rayleigh Flat/Block</span>
+</li>
+<li class="flex justify-between border-b border-outline-variant/10 pb-2">
+<span class="text-on-surface-variant">Antenna Systems</span>
+<span class="text-on-surface">MIMO / SIMO</span>
+</li>
+<li class="flex justify-between border-b border-outline-variant/10 pb-2">
+<span class="text-on-surface-variant">Diversity</span>
+<span class="text-on-surface">MRC / EGC</span>
+</li>
+<li class="flex justify-between border-b border-outline-variant/10 pb-2">
+<span class="text-on-surface-variant">Estimation</span>
+<span class="text-on-surface">LS / Zero Forcing</span>
+</li>
+<li class="flex justify-between border-b border-outline-variant/10 pb-2">
+<span class="text-on-surface-variant">Synchronization</span>
+<span class="text-on-surface">CFO Correction</span>
+</li>
+<li class="flex justify-between border-b border-outline-variant/10 pb-2">
+<span class="text-on-surface-variant">Multi-Access</span>
+<span class="text-on-surface">DS-CDMA</span>
+</li>
+</ul>
+</div>
+
+<!-- Project Info -->
+<div>
+<h5 class="font-label text-[10px] uppercase tracking-widest text-primary mb-4">Project Info</h5>
+<ul class="space-y-4 font-label text-xs uppercase tracking-widest">
+<li class="flex justify-between border-b border-outline-variant/10 pb-2">
+<span class="text-on-surface-variant">Course</span>
+<span class="text-on-surface">Wireless Communications</span>
+</li>
+<li class="flex justify-between border-b border-outline-variant/10 pb-2">
+<span class="text-on-surface-variant">Semester</span>
+<span class="text-on-surface">Winter 2025</span>
+</li>
+<li class="flex justify-between border-b border-outline-variant/10 pb-2">
+<span class="text-on-surface-variant">Reports</span>
+<span class="text-on-surface">5 Technical Reports</span>
+</li>
+<li class="flex justify-between border-b border-outline-variant/10 pb-2">
+<span class="text-on-surface-variant">University</span>
+<span class="text-on-surface">TUC — ECE</span>
+</li>
+</ul>
+</div>
+</div>
+</aside>
+</div>
+
+<!-- Back Navigation -->
+<section class="mt-32 pt-12 border-t border-outline-variant/20 flex flex-col md:flex-row justify-between items-center gap-8">
+<a href="project-pem-fuel-cells.html" class="flex items-center gap-4 group cursor-pointer">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">arrow_back</span>
+<div class="flex flex-col">
+<span class="font-label text-[10px] uppercase tracking-widest text-outline">Previous Project</span>
+<span class="font-headline italic text-xl">PEM Fuel Cell Optimization</span>
+</div>
+</a>
+<a href="project-processor-design.html" class="flex items-center gap-4 group cursor-pointer text-right">
+<div class="flex flex-col">
+<span class="font-label text-[10px] uppercase tracking-widest text-outline">Next Project</span>
+<span class="font-headline italic text-xl">Processor Design</span>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">arrow_forward</span>
+</a>
+</section>
+
+</main>
+
+<!-- Footer -->
+<footer class="w-full flex flex-col md:flex-row justify-between items-center px-12 gap-6 py-12 border-t border-[#3b4a3d]/15 bg-[#121413]">
+<div class="text-slate-500 font-bold font-label text-[10px] tracking-[0.2em] uppercase">&copy; 2025 K. OIKONOMIDIS</div>
+<div class="font-['Space_Grotesk'] text-[10px] tracking-[0.2em] uppercase text-slate-500">
+            KONSTANTINOS OIKONOMIDIS. ALL RIGHTS RESERVED.
+        </div>
+<div class="flex gap-8">
+<a class="text-slate-500 font-label text-[10px] tracking-[0.2em] uppercase hover:text-[#58ffc9] underline decoration-[#58ffc9] decoration-1 underline-offset-4 transition-opacity" href="https://www.linkedin.com/in/konstantinos-oikonomidis-428689365" target="_blank">LinkedIn</a>
+<a class="text-slate-500 font-label text-[10px] tracking-[0.2em] uppercase hover:text-[#58ffc9] underline decoration-[#58ffc9] decoration-1 underline-offset-4 transition-opacity" href="https://github.com/koikonomidis" target="_blank">GitHub</a>
+<a class="text-slate-500 font-label text-[10px] tracking-[0.2em] uppercase hover:text-[#58ffc9] underline decoration-[#58ffc9] decoration-1 underline-offset-4 transition-opacity" href="mailto:koikonomidis1@tuc.gr">Email</a>
+</div>
+</footer>
+</body></html>

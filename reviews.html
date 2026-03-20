@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Literature Review | ENGINEER_LOG</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;family=Inter:wght@100..900&amp;family=Space+Grotesk:wght@300..700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-primary-fixed-variant": "#00513c",
+              "outline-variant": "#3b4a3d",
+              "secondary-fixed-dim": "#c8c6c5",
+              "secondary-fixed": "#e5e2e1",
+              "primary": "#58ffc9",
+              "on-tertiary": "#002e69",
+              "surface-container-lowest": "#0d0f0e",
+              "background": "#121413",
+              "primary-fixed-dim": "#00e1ab",
+              "primary-container": "#00e3ac",
+              "surface-container-low": "#1a1c1b",
+              "surface-dim": "#121413",
+              "primary-fixed": "#36ffc4",
+              "tertiary-container": "#b0c8ff",
+              "inverse-on-surface": "#2f3130",
+              "surface-tint": "#00e1ab",
+              "on-primary-container": "#006047",
+              "on-error": "#690005",
+              "outline": "#859585",
+              "error": "#ffb4ab",
+              "tertiary": "#dae4ff",
+              "tertiary-fixed": "#d8e2ff",
+              "on-surface": "#e2e3e0",
+              "error-container": "#93000a",
+              "on-secondary-fixed": "#1c1b1b",
+              "on-tertiary-fixed-variant": "#004493",
+              "surface-variant": "#333534",
+              "on-primary-fixed": "#002116",
+              "inverse-primary": "#006c50",
+              "on-secondary-fixed-variant": "#474746",
+              "surface-container-high": "#282a29",
+              "surface": "#121413",
+              "on-background": "#e2e3e0",
+              "on-secondary": "#313030",
+              "on-tertiary-container": "#0050ac",
+              "on-surface-variant": "#bacbb9",
+              "on-secondary-container": "#b7b5b4",
+              "tertiary-fixed-dim": "#adc6ff",
+              "on-primary": "#003828",
+              "on-tertiary-fixed": "#001a41",
+              "secondary-container": "#474746",
+              "surface-container-highest": "#333534",
+              "on-error-container": "#ffdad6",
+              "surface-bright": "#383a38",
+              "secondary": "#c8c6c5",
+              "inverse-surface": "#e2e3e0",
+              "surface-container": "#1e201f"
+            },
+            fontFamily: {
+              "headline": ["Newsreader", "serif"],
+              "body": ["Inter", "sans-serif"],
+              "label": ["Space Grotesk", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0px", "lg": "0px", "xl": "0px", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .grid-overlay {
+        background-image: radial-gradient(#3b4a3d 1px, transparent 1px);
+        background-size: 40px 40px;
+        opacity: 0.05;
+      }
+      ::selection {
+        background-color: #58ffc9;
+        color: #003828;
+      }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body selection:bg-primary selection:text-on-primary">
+<div class="fixed inset-0 grid-overlay pointer-events-none"></div>
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full flex justify-between items-center px-8 py-4 max-w-none bg-[#121413]/70 backdrop-blur-xl z-50">
+<div class="font-['Newsreader'] italic text-2xl text-[#58ffc9]">ENGINEER_LOG</div>
+<div class="hidden md:flex items-center gap-10">
+<a class="text-slate-400 font-['Space_Grotesk'] uppercase text-xs tracking-widest hover:text-[#58ffc9] transition-colors duration-150" href="#">Home</a>
+<a class="text-[#58ffc9] border-b border-[#58ffc9] pb-1 font-['Space_Grotesk'] uppercase text-xs tracking-widest" href="#">Projects</a>
+<a class="text-slate-400 font-['Space_Grotesk'] uppercase text-xs tracking-widest hover:text-[#58ffc9] transition-colors duration-150" href="#">Reviews</a>
+<a class="text-slate-400 font-['Space_Grotesk'] uppercase text-xs tracking-widest hover:text-[#58ffc9] transition-colors duration-150" href="#">Contact</a>
+</div>
+<button class="bg-primary text-on-primary font-label px-6 py-2 text-sm uppercase tracking-wider scale-100 active:scale-95 transition-transform hover:bg-primary-fixed-dim">
+            Download CV
+        </button>
+</nav>
+<!-- Main Content -->
+<main class="relative pt-32 pb-24 px-6 md:px-12 lg:px-24 max-w-7xl mx-auto">
+<!-- Document Header Shell -->
+<header class="mb-20">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-12">
+<div class="max-w-3xl">
+<span class="font-label text-primary text-xs uppercase tracking-[0.3em] mb-4 block">Literature Review // Vol. 04</span>
+<h1 class="font-headline text-5xl md:text-7xl font-light tracking-tight leading-[1.1] text-on-background">
+                        Comparative Analysis of <span class="italic">Renewable Energy</span> Storage Technologies
+                    </h1>
+</div>
+<div class="flex flex-col items-start md:items-end gap-4">
+<div class="text-right">
+<p class="font-label text-[10px] text-outline uppercase tracking-widest">Published</p>
+<p class="font-body text-sm font-medium">October 24, 2024</p>
+</div>
+<div class="text-right">
+<p class="font-label text-[10px] text-outline uppercase tracking-widest">Reading Time</p>
+<p class="font-body text-sm font-medium">18 Minutes</p>
+</div>
+</div>
+</div>
+<!-- Action Bar -->
+<div class="flex flex-wrap items-center gap-4 py-6 border-y border-outline-variant/15">
+<button class="bg-primary text-on-primary px-8 py-3 font-label text-xs uppercase tracking-widest flex items-center gap-3 hover:bg-primary-fixed-dim transition-colors group">
+                    Access Full Review (PDF)
+                    <span class="material-symbols-outlined text-sm group-hover:translate-y-0.5 transition-transform">download</span>
+</button>
+<button class="border border-outline/20 text-on-surface px-8 py-3 font-label text-xs uppercase tracking-widest flex items-center gap-3 hover:bg-surface-container-low transition-colors">
+                    Cite Document
+                    <span class="material-symbols-outlined text-sm">format_quote</span>
+</button>
+<div class="ml-auto flex items-center gap-6">
+<span class="font-label text-[10px] text-outline uppercase tracking-widest">Share Exploration:</span>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-lg cursor-pointer hover:text-primary">share</span>
+<span class="material-symbols-outlined text-lg cursor-pointer hover:text-primary">bookmark</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Editorial Content Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-16">
+<!-- Sidebar Metadata -->
+<aside class="lg:col-span-3 order-2 lg:order-1">
+<div class="sticky top-32 space-y-12">
+<section>
+<h4 class="font-label text-[10px] text-primary uppercase tracking-[0.2em] mb-6">Abstract Summary</h4>
+<p class="font-body text-sm leading-relaxed text-on-surface-variant">
+                            This review synthesizes current advancements in electrochemical, mechanical, and thermal energy storage systems. By evaluating energy density, lifecycle efficiency, and environmental impact, it proposes a multi-vector framework for grid-scale stability.
+                        </p>
+</section>
+<section>
+<h4 class="font-label text-[10px] text-primary uppercase tracking-[0.2em] mb-6">Key Taxonomy</h4>
+<ul class="space-y-3">
+<li class="flex items-center gap-3 font-label text-[11px] uppercase tracking-wider text-outline">
+<span class="w-1.5 h-1.5 bg-primary"></span> Lithium-Ion Optimization
+                            </li>
+<li class="flex items-center gap-3 font-label text-[11px] uppercase tracking-wider text-outline">
+<span class="w-1.5 h-1.5 bg-primary"></span> Vanadium Redox
+                            </li>
+<li class="flex items-center gap-3 font-label text-[11px] uppercase tracking-wider text-outline">
+<span class="w-1.5 h-1.5 bg-primary"></span> Thermal Inertia
+                            </li>
+<li class="flex items-center gap-3 font-label text-[11px] uppercase tracking-wider text-outline">
+<span class="w-1.5 h-1.5 bg-primary"></span> CAES Integration
+                            </li>
+</ul>
+</section>
+<div class="p-6 bg-surface-container-low border-l-2 border-primary">
+<p class="font-headline italic text-lg text-on-surface mb-2">"Energy storage is the missing link in the decarbonization puzzle."</p>
+<p class="font-label text-[10px] text-outline uppercase">— Dr. Aris Thorne</p>
+</div>
+</div>
+</aside>
+<!-- Main Narrative -->
+<article class="lg:col-span-8 lg:col-start-5 order-1 lg:order-2 space-y-16">
+<section class="prose prose-invert max-w-none">
+<h2 class="font-headline text-3xl mb-8 font-light text-on-background">I. The Impetus for Storage Diversification</h2>
+<p class="font-body text-lg leading-relaxed text-on-surface-variant mb-6">
+                        As global energy systems pivot toward variable renewable energy (VRE) sources—primarily solar and wind—the inherent intermittency of these generators creates significant structural challenges for grid stability. Traditional base-load paradigms are being replaced by dynamic, distributed architectures that require instantaneous response capabilities alongside long-duration energy reserves.
+                    </p>
+<div class="aspect-video bg-surface-container-low mb-8 relative overflow-hidden">
+<img alt="Renewable Energy Tech" class="w-full h-full object-cover mix-blend-luminosity opacity-40 hover:opacity-60 transition-opacity duration-700" data-alt="Abstract solar panels and wind turbine silhouettes" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAee58NAofVoRMKTw4MxWko9YVyNN2Bh4BOeF_cSGxrBFXIfWWCzeD9ib1j881H2tukLLN02r-iwXwdRI35YiXS_-2MVR1oJHhF3F81c-dcOIU76yccW6d1Bv4IRkvmdvXDvgoZk4_eEnQINAfCRoZ4gshXlitL8mSPYsQUgAXThmDFdVc_iFsA6X73dKXxZhNwgl_60i8p0r85is-ojpzma70lZBlu4Y1cWm5Dvdhjyg4GtlLFI5CrhWieZNE554c_TxkkYe0ssGs"/>
+<div class="absolute bottom-4 left-4 font-label text-[9px] uppercase tracking-[0.2em] bg-background/80 px-3 py-1">Fig 1.1: Grid Convergence Model</div>
+</div>
+<p class="font-body text-lg leading-relaxed text-on-surface-variant">
+                        Our analysis indicates that no single technology possesses the requisite balance of power density and energy capacity to solve the grid-balancing act in isolation. Instead, a hybrid approach leveraging the high response speed of flywheels and supercapacitors combined with the bulk storage of pumped-hydro or hydrogen is becoming the benchmark for architectural resilience.
+                    </p>
+</section>
+<section>
+<h2 class="font-headline text-3xl mb-8 font-light text-on-background">II. Technical Comparative Matrix</h2>
+<div class="overflow-x-auto">
+<table class="w-full border-collapse">
+<thead>
+<tr class="border-b border-outline-variant/30">
+<th class="py-4 text-left font-label text-[10px] uppercase tracking-widest text-primary">Technology</th>
+<th class="py-4 text-left font-label text-[10px] uppercase tracking-widest text-primary">Efficiency</th>
+<th class="py-4 text-left font-label text-[10px] uppercase tracking-widest text-primary">Lifespan</th>
+<th class="py-4 text-left font-label text-[10px] uppercase tracking-widest text-primary">Cost / kWh</th>
+</tr>
+</thead>
+<tbody class="font-body text-sm divide-y divide-outline-variant/10">
+<tr>
+<td class="py-6 font-medium">Li-Ion (NMC)</td>
+<td class="py-6 text-on-surface-variant">85–95%</td>
+<td class="py-6 text-on-surface-variant">10–15 Years</td>
+<td class="py-6 text-on-surface-variant">$137</td>
+</tr>
+<tr>
+<td class="py-6 font-medium">Vanadium Redox Flow</td>
+<td class="py-6 text-on-surface-variant">65–75%</td>
+<td class="py-6 text-on-surface-variant">25+ Years</td>
+<td class="py-6 text-on-surface-variant">$350</td>
+</tr>
+<tr>
+<td class="py-6 font-medium">Pumped Hydro</td>
+<td class="py-6 text-on-surface-variant">70–80%</td>
+<td class="py-6 text-on-surface-variant">60+ Years</td>
+<td class="py-6 text-on-surface-variant">$200</td>
+</tr>
+<tr>
+<td class="py-6 font-medium">Green Hydrogen</td>
+<td class="py-6 text-on-surface-variant">30–45%</td>
+<td class="py-6 text-on-surface-variant">Indefinite</td>
+<td class="py-6 text-on-surface-variant">$500+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="prose prose-invert max-w-none">
+<h2 class="font-headline text-3xl mb-8 font-light text-on-background">III. Synthesis of Findings</h2>
+<p class="font-body text-lg leading-relaxed text-on-surface-variant mb-6">
+                        The literature consistently points toward a diminishing returns curve for chemical storage beyond 4-hour durations. For seasonal shifting, thermal storage in molten salts or liquid air energy storage (LAES) offers significantly lower degradation rates. The primary bottleneck remains the "Round Trip Efficiency" (RTE) which continues to favor electrochemical solutions for short-term ancillary services.
+                    </p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="p-8 bg-surface-container-high">
+<span class="material-symbols-outlined text-primary mb-4" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<h5 class="font-label text-xs uppercase tracking-widest mb-3">Instantaneous Demand</h5>
+<p class="text-sm text-on-surface-variant">Li-ion remains the gold standard for frequency regulation and peak shaving.</p>
+</div>
+<div class="p-8 bg-surface-container-high">
+<span class="material-symbols-outlined text-primary mb-4" style="font-variation-settings: 'FILL' 1;">landscape</span>
+<h5 class="font-label text-xs uppercase tracking-widest mb-3">Seasonal Shifting</h5>
+<p class="text-sm text-on-surface-variant">Hydrogen and Pumped Hydro are the only viable candidates for multi-week storage.</p>
+</div>
+</div>
+</section>
+<footer class="pt-16 border-t border-outline-variant/30">
+<div class="flex flex-col md:flex-row justify-between items-start gap-8">
+<div>
+<h4 class="font-label text-[10px] text-primary uppercase tracking-[0.2em] mb-4">References</h4>
+<ol class="space-y-4 font-body text-xs text-outline list-decimal list-inside">
+<li>International Energy Agency (2023). "World Energy Outlook."</li>
+<li>Smith, J. et al. (2024). "Next Gen Electrolyzers." Journal of Power Sources.</li>
+<li>Global Storage Monitor. Q3 Report 2024.</li>
+</ol>
+</div>
+<div class="flex gap-4">
+<button class="bg-surface-container-highest px-6 py-3 font-label text-[10px] uppercase tracking-widest hover:bg-surface-bright transition-colors">Previous Article</button>
+<button class="bg-surface-container-highest px-6 py-3 font-label text-[10px] uppercase tracking-widest hover:bg-surface-bright transition-colors">Next Article</button>
+</div>
+</div>
+</footer>
+</article>
+</div>
+</main>
+<!-- Footer Shell -->
+<footer class="w-full flex flex-col md:flex-row justify-between items-center px-12 py-12 gap-6 bg-[#121413] border-t border-[#3b4a3d]/15">
+<div class="text-slate-500 font-bold font-label tracking-widest">ENGINEER_LOG</div>
+<div class="font-['Space_Grotesk'] text-[10px] tracking-[0.2em] uppercase text-slate-500">
+            © 2024 TECHNICAL MONOGRAPH. ALL RIGHTS RESERVED.
+        </div>
+<div class="flex gap-8">
+<a class="font-['Space_Grotesk'] text-[10px] tracking-[0.2em] uppercase text-slate-500 hover:text-[#58ffc9] underline decoration-[#58ffc9] decoration-1 underline-offset-4 transition-all duration-150" href="#">LinkedIn</a>
+<a class="font-['Space_Grotesk'] text-[10px] tracking-[0.2em] uppercase text-slate-500 hover:text-[#58ffc9] underline decoration-[#58ffc9] decoration-1 underline-offset-4 transition-all duration-150" href="#">GitHub</a>
+<a class="font-['Space_Grotesk'] text-[10px] tracking-[0.2em] uppercase text-slate-500 hover:text-[#58ffc9] underline decoration-[#58ffc9] decoration-1 underline-offset-4 transition-all duration-150" href="#">Email</a>
+</div>
+</footer>
+</body></html>

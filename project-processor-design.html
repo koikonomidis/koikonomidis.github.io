@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>K. Oikonomidis | Processor Design</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;family=Inter:wght@100..900&amp;family=Space+Grotesk:wght@300..700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-primary-fixed-variant": "#00513c",
+              "outline-variant": "#3b4a3d",
+              "secondary-fixed-dim": "#c8c6c5",
+              "secondary-fixed": "#e5e2e1",
+              "primary": "#58ffc9",
+              "on-tertiary": "#002e69",
+              "surface-container-lowest": "#0d0f0e",
+              "background": "#121413",
+              "primary-fixed-dim": "#00e1ab",
+              "primary-container": "#00e3ac",
+              "surface-container-low": "#1a1c1b",
+              "surface-dim": "#121413",
+              "primary-fixed": "#36ffc4",
+              "tertiary-container": "#b0c8ff",
+              "inverse-on-surface": "#2f3130",
+              "surface-tint": "#00e1ab",
+              "on-primary-container": "#006047",
+              "on-error": "#690005",
+              "outline": "#859585",
+              "error": "#ffb4ab",
+              "tertiary": "#dae4ff",
+              "tertiary-fixed": "#d8e2ff",
+              "on-surface": "#e2e3e0",
+              "error-container": "#93000a",
+              "on-secondary-fixed": "#1c1b1b",
+              "on-tertiary-fixed-variant": "#004493",
+              "surface-variant": "#333534",
+              "on-primary-fixed": "#002116",
+              "inverse-primary": "#006c50",
+              "on-secondary-fixed-variant": "#474746",
+              "surface-container-high": "#282a29",
+              "surface": "#121413",
+              "on-background": "#e2e3e0",
+              "on-secondary": "#313030",
+              "on-tertiary-container": "#0050ac",
+              "on-surface-variant": "#bacbb9",
+              "on-secondary-container": "#b7b5b4",
+              "tertiary-fixed-dim": "#adc6ff",
+              "on-primary": "#003828",
+              "on-tertiary-fixed": "#001a41",
+              "secondary-container": "#474746",
+              "surface-container-highest": "#333534",
+              "on-error-container": "#ffdad6",
+              "surface-bright": "#383a38",
+              "secondary": "#c8c6c5",
+              "inverse-surface": "#e2e3e0",
+              "surface-container": "#1e201f"
+            },
+            fontFamily: {
+              "headline": ["Newsreader", "serif"],
+              "body": ["Inter", "sans-serif"],
+              "label": ["Space Grotesk", "monospace"]
+            },
+            borderRadius: {"DEFAULT": "0px", "lg": "0px", "xl": "0px", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #121413;
+            background-image: radial-gradient(circle at 2px 2px, rgba(59, 74, 61, 0.05) 1px, transparent 0);
+            background-size: 40px 40px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body selection:bg-primary selection:text-on-primary">
+
+<!-- Navigation -->
+<nav class="fixed top-0 w-full flex justify-between items-center px-8 py-4 max-w-none bg-[#121413]/70 backdrop-blur-xl z-50">
+<div class="font-['Newsreader'] italic text-2xl text-[#58ffc9]">K.OIKONOMIDIS</div>
+<div class="hidden md:flex items-center space-x-12">
+<a class="text-slate-400 font-['Space_Grotesk'] uppercase text-xs tracking-widest hover:text-[#58ffc9] transition-colors duration-150" href="index.html">Home</a>
+<a class="text-[#58ffc9] border-b border-[#58ffc9] pb-1 font-['Space_Grotesk'] uppercase text-xs tracking-widest" href="projects_list.html">Projects</a>
+<a class="text-slate-400 font-['Space_Grotesk'] uppercase text-xs tracking-widest hover:text-[#58ffc9] transition-colors duration-150" href="projects_list.html#reviews">Reviews</a>
+<a class="text-slate-400 font-['Space_Grotesk'] uppercase text-xs tracking-widest hover:text-[#58ffc9] transition-colors duration-150" href="index.html#contact">Contact</a>
+</div>
+<div class="relative group">
+<button class="bg-primary text-on-primary px-6 py-2 font-label text-xs uppercase tracking-widest font-bold scale-100 active:scale-95 transition-transform flex items-center gap-2">
+    Download CV
+    <span class="material-symbols-outlined text-sm">expand_more</span>
+</button>
+<div class="absolute right-0 top-full mt-1 hidden group-hover:flex flex-col bg-surface-container-high border border-outline-variant/20 shadow-xl min-w-[160px] z-50">
+    <a href="projectPDFs/CV_OikonomidisK_greek.pdf" target="_blank" class="px-5 py-3 font-label text-xs uppercase tracking-widest text-on-surface hover:bg-primary hover:text-on-primary transition-colors">Ελληνικά</a>
+    <a href="docs/CV_Oikonomidis_EN.pdf" target="_blank" class="px-5 py-3 font-label text-xs uppercase tracking-widest text-on-surface hover:bg-primary hover:text-on-primary transition-colors">English</a>
+</div>
+</div>
+</nav>
+
+<main class="pt-32 pb-24 px-6 md:px-12 lg:px-24 max-w-7xl mx-auto">
+
+<!-- Hero Header -->
+<header class="mb-24 flex flex-col md:flex-row md:items-end justify-between gap-8">
+<div class="max-w-3xl">
+<span class="font-label text-primary text-sm uppercase tracking-[0.3em] mb-4 block">Case Study // 004</span>
+<h1 class="font-headline text-5xl md:text-7xl font-light tracking-tight text-on-surface leading-[1.1]">
+                    CHARIS RISC <span class="italic font-normal">Processor Design</span> — From Single-Cycle to Pipeline
+</h1>
+</div>
+<div class="flex flex-col items-start md:items-end font-label text-xs uppercase tracking-widest text-outline">
+<span class="text-on-surface-variant mb-1">Course</span>
+<span class="text-on-surface mb-4">Computer Organization</span>
+<span class="text-on-surface-variant mb-1">Status</span>
+<span class="text-primary">Completed — 3 Phases</span>
+</div>
+</header>
+
+<!-- Content Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24">
+
+<!-- Left Column: Main Content -->
+<div class="lg:col-span-7 space-y-16">
+
+<section>
+<h2 class="font-headline text-3xl mb-8 text-on-surface">Project Overview</h2>
+<div class="space-y-6 text-on-surface-variant leading-relaxed">
+<p>
+    This project, developed across the Spring 2024–2025 semester for the Computer Organization (HRY 302) course at the Technical University of Crete, involved the full design and implementation of a RISC processor in VHDL. The processor is based on the CHARIS (CHAnia Risc Instruction Set) architecture — a MIPS-variant instruction set designed specifically for this course.
+</p>
+<p>
+    The project progressed through three distinct phases: a single-cycle processor, a multi-cycle processor with FSM-based control, and finally a pipelined processor with data hazard handling. Each phase built upon the previous one, requiring increasingly sophisticated design decisions around datapath organization, control signal generation, and timing.
+</p>
+</div>
+</section>
+
+<!-- Architecture Specs -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-px bg-outline-variant/20">
+<div class="bg-surface-container-low p-8 border-l border-primary/20">
+<h4 class="font-label text-[10px] text-primary uppercase tracking-[0.2em] mb-4">Architecture</h4>
+<p class="font-headline text-xl italic mb-2">32-bit RISC (CHARIS ISA)</p>
+<p class="text-sm text-on-surface-variant">32 registers (R0 hardwired to zero), 32-bit instruction width, two instruction formats (R-type and I-type).</p>
+</div>
+<div class="bg-surface-container-low p-8">
+<h4 class="font-label text-[10px] text-primary uppercase tracking-[0.2em] mb-4">Instruction Set</h4>
+<p class="font-headline text-xl italic mb-2">20 Instructions</p>
+<p class="text-sm text-on-surface-variant">ALU operations (add, sub, and, or, not, shifts, rotates), immediates (li, lui, addi, andi, ori), branches (b, beq, bne), and memory (lb, sb, lw, sw).</p>
+</div>
+<div class="bg-surface-container-low p-8">
+<h4 class="font-label text-[10px] text-primary uppercase tracking-[0.2em] mb-4">Memory</h4>
+<p class="font-headline text-xl italic mb-2">1024 x 32-bit</p>
+<p class="text-sm text-on-surface-variant">Separate instruction ROM and data RAM (1024 entries each), byte-addressable with 4-byte alignment. Generated via Xilinx Core Generator.</p>
+</div>
+<div class="bg-surface-container-low p-8">
+<h4 class="font-label text-[10px] text-primary uppercase tracking-[0.2em] mb-4">HDL &amp; Tools</h4>
+<p class="font-headline text-xl italic mb-2">VHDL / Xilinx ISE</p>
+<p class="text-sm text-on-surface-variant">Full structural and behavioral VHDL design with simulation and verification in the Xilinx ISE environment.</p>
+</div>
+</section>
+
+<!-- Phase 1 -->
+<section>
+<h2 class="font-headline text-3xl mb-8 text-on-surface">Phase 1 — Single-Cycle Processor</h2>
+<div class="space-y-6 text-on-surface-variant leading-relaxed">
+<p>
+    The first phase involved designing the fundamental building blocks of the processor: a 32-bit ALU supporting 11 operations (addition, subtraction, AND, OR, NOT, arithmetic/logical shifts, and rotates), a 32-register file with two read ports and one write port (with R0 hardwired to zero via a compare module), and the four main pipeline stages as standalone units.
+</p>
+<p>
+    The Instruction Fetch (IF) stage includes the PC register, instruction memory, a PC+4 incrementor, and a branch target adder with MUX selection. The Decode stage handles register file access, immediate extension (sign-extend or zero-fill with optional left shift), and write-back data selection. The Execute stage wraps the ALU with an input MUX for immediate operands. The Memory stage provides read/write access to a 1024x32 RAM. All four stages were then connected into a unified single-cycle datapath with a combinational control unit.
+</p>
+</div>
+</section>
+
+<!-- Phase 2 -->
+<section>
+<h2 class="font-headline text-3xl mb-8 text-on-surface">Phase 2 — Multi-Cycle Processor</h2>
+<div class="space-y-6 text-on-surface-variant leading-relaxed">
+<p>
+    The second phase converted the single-cycle design into a multi-cycle processor. Inter-stage registers were added to hold intermediate values between clock cycles, allowing each instruction to execute over multiple cycles rather than completing in one. This reduced the critical path and enabled resource sharing between stages.
+</p>
+<p>
+    The control unit was redesigned as a Finite State Machine (FSM) that generates the appropriate control signals for each stage at each clock cycle. The FSM takes the instruction opcode (and optionally flags like Zero) as input and sequences through the required states for each instruction type — fetch, decode, execute, memory access, and write-back.
+</p>
+<div class="bg-surface-container-highest p-6 border-l-2 border-primary">
+<p class="font-label text-xs uppercase tracking-widest text-on-surface mb-2">Design Note:</p>
+<p class="italic text-sm">A key challenge was ensuring that signals produced in one stage and needed in a later stage were properly registered. The NOP instruction ("00000000...") was handled by the control unit as a no-operation, with no control signals asserted.</p>
+</div>
+</div>
+</section>
+
+<!-- Phase 3 -->
+<section>
+<h2 class="font-headline text-3xl mb-8 text-on-surface">Phase 3 — Pipelined Processor</h2>
+<div class="space-y-6 text-on-surface-variant leading-relaxed">
+<p>
+    The final phase transformed the multi-cycle processor into a pipelined architecture. Pipeline registers were inserted between all stages so that multiple instructions could be in flight simultaneously — one per stage. This significantly increases throughput, as a new instruction can be fetched every clock cycle once the pipeline is full.
+</p>
+<p>
+    The primary challenge in this phase was handling data hazards: situations where an instruction depends on the result of a preceding instruction that hasn't completed yet. Two mechanisms were implemented to resolve these hazards: forwarding (bypassing the result from a later stage back to an earlier stage) and stalling (inserting pipeline bubbles when forwarding alone cannot resolve the dependency, such as load-use hazards).
+</p>
+<p>
+    The control unit was adapted to propagate control signals through the pipeline stages alongside the data, and additional hazard detection logic was added to manage forwarding paths and stall conditions. Correctness was verified by running test programs containing sequences of li, lw, sw, and add instructions with deliberate data dependencies.
+</p>
+</div>
+</section>
+</div>
+
+<!-- Right Column: Sidebar -->
+<aside class="lg:col-span-5 space-y-12">
+
+<!-- Instruction Set Summary -->
+<div class="bg-surface-container-low p-10">
+<h3 class="font-headline text-2xl mb-6 italic">CHARIS Instruction Set</h3>
+<div class="space-y-3">
+<div>
+<h5 class="font-label text-[10px] text-primary uppercase tracking-widest mb-3">R-Type (ALU)</h5>
+<div class="flex flex-wrap gap-2">
+<span class="px-2 py-1 bg-surface-container-high text-on-surface-variant text-[10px] font-label uppercase">add</span>
+<span class="px-2 py-1 bg-surface-container-high text-on-surface-variant text-[10px] font-label uppercase">sub</span>
+<span class="px-2 py-1 bg-surface-container-high text-on-surface-variant text-[10px] font-label uppercase">and</span>
+<span class="px-2 py-1 bg-surface-container-high text-on-surface-variant text-[10px] font-label uppercase">or</span>
+<span class="px-2 py-1 bg-surface-container-high text-on-surface-variant text-[10px] font-label uppercase">not</span>
+<span class="px-2 py-1 bg-surface-container-high text-on-surface-variant text-[10px] font-label uppercase">sra</span>
+<span class="px-2 py-1 bg-surface-container-high text-on-surface-variant text-[10px] font-label uppercase">srl</span>
+<span class="px-2 py-1 bg-surface-container-high text-on-surface-variant text-[10px] font-label uppercase">sll</span>
+<span class="px-2 py-1 bg-surface-container-high text-on-surface-variant text-[10px] font-label uppercase">rol</span>
+<span class="px-2 py-1 bg-surface-container-high text-on-surface-variant text-[10px] font-label uppercase">ror</span>
+</div>
+</div>
+<div class="w-full h-[1px] bg-outline-variant/10 my-4"></div>
+<div>
+<h5 class="font-label text-[10px] text-primary uppercase tracking-widest mb-3">I-Type (Immediate)</h5>
+<div class="flex flex-wrap gap-2">
+<span class="px-2 py-1 bg-surface-container-high text-on-surface-variant text-[10px] font-label uppercase">li</span>
+<span class="px-2 py-1 bg-surface-container-high text-on-surface-variant text-[10px] font-label uppercase">lui</span>
+<span class="px-2 py-1 bg-surface-container-high text-on-surface-variant text-[10px] font-label uppercase">addi</span>
+<span class="px-2 py-1 bg-surface-container-high text-on-surface-variant text-[10px] font-label uppercase">andi</span>
+<span class="px-2 py-1 bg-surface-container-high text-on-surface-variant text-[10px] font-label uppercase">ori</span>
+</div>
+</div>
+<div class="w-full h-[1px] bg-outline-variant/10 my-4"></div>
+<div>
+<h5 class="font-label text-[10px] text-primary uppercase tracking-widest mb-3">Branch</h5>
+<div class="flex flex-wrap gap-2">
+<span class="px-2 py-1 bg-surface-container-high text-on-surface-variant text-[10px] font-label uppercase">b</span>
+<span class="px-2 py-1 bg-surface-container-high text-on-surface-variant text-[10px] font-label uppercase">beq</span>
+<span class="px-2 py-1 bg-surface-container-high text-on-surface-variant text-[10px] font-label uppercase">bne</span>
+</div>
+</div>
+<div class="w-full h-[1px] bg-outline-variant/10 my-4"></div>
+<div>
+<h5 class="font-label text-[10px] text-primary uppercase tracking-widest mb-3">Memory</h5>
+<div class="flex flex-wrap gap-2">
+<span class="px-2 py-1 bg-surface-container-high text-on-surface-variant text-[10px] font-label uppercase">lb</span>
+<span class="px-2 py-1 bg-surface-container-high text-on-surface-variant text-[10px] font-label uppercase">sb</span>
+<span class="px-2 py-1 bg-surface-container-high text-on-surface-variant text-[10px] font-label uppercase">lw</span>
+<span class="px-2 py-1 bg-surface-container-high text-on-surface-variant text-[10px] font-label uppercase">sw</span>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Design Components -->
+<div class="space-y-8">
+<div>
+<h5 class="font-label text-[10px] uppercase tracking-widest text-primary mb-4">Core Components</h5>
+<ul class="space-y-4 font-label text-xs uppercase tracking-widest">
+<li class="flex justify-between border-b border-outline-variant/10 pb-2">
+<span class="text-on-surface-variant">ALU</span>
+<span class="text-on-surface">11 Operations / 32-bit</span>
+</li>
+<li class="flex justify-between border-b border-outline-variant/10 pb-2">
+<span class="text-on-surface-variant">Register File</span>
+<span class="text-on-surface">32 x 32-bit / 3-port</span>
+</li>
+<li class="flex justify-between border-b border-outline-variant/10 pb-2">
+<span class="text-on-surface-variant">IF Stage</span>
+<span class="text-on-surface">PC + IMEM + Branch</span>
+</li>
+<li class="flex justify-between border-b border-outline-variant/10 pb-2">
+<span class="text-on-surface-variant">Decode Stage</span>
+<span class="text-on-surface">RF + Imm Extend</span>
+</li>
+<li class="flex justify-between border-b border-outline-variant/10 pb-2">
+<span class="text-on-surface-variant">Execute Stage</span>
+<span class="text-on-surface">ALU + MUX</span>
+</li>
+<li class="flex justify-between border-b border-outline-variant/10 pb-2">
+<span class="text-on-surface-variant">Memory Stage</span>
+<span class="text-on-surface">1024 x 32 RAM</span>
+</li>
+<li class="flex justify-between border-b border-outline-variant/10 pb-2">
+<span class="text-on-surface-variant">Control Unit</span>
+<span class="text-on-surface">FSM-based</span>
+</li>
+<li class="flex justify-between border-b border-outline-variant/10 pb-2">
+<span class="text-on-surface-variant">Hazard Handling</span>
+<span class="text-on-surface">Forwarding + Stalls</span>
+</li>
+</ul>
+</div>
+
+<!-- 3 Phases Timeline -->
+<div>
+<h5 class="font-label text-[10px] uppercase tracking-widest text-primary mb-4">Design Phases</h5>
+<div class="space-y-6">
+<div class="flex gap-4">
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 bg-primary flex items-center justify-center text-on-primary font-label text-xs font-bold">1</div>
+<div class="w-[1px] h-full bg-outline-variant/20 mt-2"></div>
+</div>
+<div class="pb-6">
+<p class="font-label text-xs uppercase tracking-widest text-on-surface mb-1">Single-Cycle Processor</p>
+<p class="text-[11px] text-on-surface-variant">ALU, Register File, 4 datapath stages, combinational control. Full instruction execution in one clock cycle.</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 bg-primary flex items-center justify-center text-on-primary font-label text-xs font-bold">2</div>
+<div class="w-[1px] h-full bg-outline-variant/20 mt-2"></div>
+</div>
+<div class="pb-6">
+<p class="font-label text-xs uppercase tracking-widest text-on-surface mb-1">Multi-Cycle Processor</p>
+<p class="text-[11px] text-on-surface-variant">Inter-stage registers, FSM control unit, multi-cycle execution per instruction, reduced critical path.</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 bg-primary flex items-center justify-center text-on-primary font-label text-xs font-bold">3</div>
+</div>
+<div>
+<p class="font-label text-xs uppercase tracking-widest text-on-surface mb-1">Pipelined Processor</p>
+<p class="text-[11px] text-on-surface-variant">Pipeline registers, data hazard detection, forwarding paths, stall logic. Multiple instructions in flight simultaneously.</p>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Project Info -->
+<div>
+<h5 class="font-label text-[10px] uppercase tracking-widest text-primary mb-4">Project Info</h5>
+<ul class="space-y-4 font-label text-xs uppercase tracking-widest">
+<li class="flex justify-between border-b border-outline-variant/10 pb-2">
+<span class="text-on-surface-variant">Course</span>
+<span class="text-on-surface">Computer Organization</span>
+</li>
+<li class="flex justify-between border-b border-outline-variant/10 pb-2">
+<span class="text-on-surface-variant">Course Code</span>
+<span class="text-on-surface">HRY 302</span>
+</li>
+<li class="flex justify-between border-b border-outline-variant/10 pb-2">
+<span class="text-on-surface-variant">Semester</span>
+<span class="text-on-surface">Spring 2024–2025</span>
+</li>
+<li class="flex justify-between border-b border-outline-variant/10 pb-2">
+<span class="text-on-surface-variant">Lab</span>
+<span class="text-on-surface">Microprocessors &amp; HW</span>
+</li>
+<li class="flex justify-between border-b border-outline-variant/10 pb-2">
+<span class="text-on-surface-variant">University</span>
+<span class="text-on-surface">TUC — ECE</span>
+</li>
+</ul>
+</div>
+</div>
+</aside>
+</div>
+
+<!-- Back Navigation -->
+<section class="mt-32 pt-12 border-t border-outline-variant/20 flex flex-col md:flex-row justify-between items-center gap-8">
+<a href="project-wireless-communications.html" class="flex items-center gap-4 group cursor-pointer">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">arrow_back</span>
+<div class="flex flex-col">
+<span class="font-label text-[10px] uppercase tracking-widest text-outline">Previous Project</span>
+<span class="font-headline italic text-xl">Wireless Communications</span>
+</div>
+</a>
+<a href="projects_list.html" class="flex items-center gap-4 group cursor-pointer text-right">
+<div class="flex flex-col">
+<span class="font-label text-[10px] uppercase tracking-widest text-outline">Back to</span>
+<span class="font-headline italic text-xl">All Projects</span>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">arrow_forward</span>
+</a>
+</section>
+
+</main>
+
+<!-- Footer -->
+<footer class="w-full flex flex-col md:flex-row justify-between items-center px-12 gap-6 py-12 border-t border-[#3b4a3d]/15 bg-[#121413]">
+<div class="text-slate-500 font-bold font-label text-[10px] tracking-[0.2em] uppercase">&copy; 2025 K. OIKONOMIDIS</div>
+<div class="font-['Space_Grotesk'] text-[10px] tracking-[0.2em] uppercase text-slate-500">
+            KONSTANTINOS OIKONOMIDIS. ALL RIGHTS RESERVED.
+        </div>
+<div class="flex gap-8">
+<a class="text-slate-500 font-label text-[10px] tracking-[0.2em] uppercase hover:text-[#58ffc9] underline decoration-[#58ffc9] decoration-1 underline-offset-4 transition-opacity" href="https://www.linkedin.com/in/konstantinos-oikonomidis-428689365" target="_blank">LinkedIn</a>
+<a class="text-slate-500 font-label text-[10px] tracking-[0.2em] uppercase hover:text-[#58ffc9] underline decoration-[#58ffc9] decoration-1 underline-offset-4 transition-opacity" href="https://github.com/koikonomidis" target="_blank">GitHub</a>
+<a class="text-slate-500 font-label text-[10px] tracking-[0.2em] uppercase hover:text-[#58ffc9] underline decoration-[#58ffc9] decoration-1 underline-offset-4 transition-opacity" href="mailto:koikonomidis1@tuc.gr">Email</a>
+</div>
+</footer>
+</body></html>
