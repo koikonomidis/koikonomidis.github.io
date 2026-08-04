@@ -3,6 +3,7 @@
 <html class="dark" lang="en"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link rel="icon" type="image/svg+xml" href="favicon.svg"/>
 <title>K. Oikonomidis | PEM Fuel Cell Optimization</title>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;family=Inter:wght@100..900&amp;family=Space+Grotesk:wght@300..700&amp;display=swap" rel="stylesheet"/>
@@ -98,7 +99,7 @@
     Download CV
     <span class="material-symbols-outlined text-sm">expand_more</span>
 </button>
-<div class="absolute right-0 top-full mt-1 hidden group-hover:flex flex-col bg-surface-container-high border border-outline-variant/20 shadow-xl min-w-[160px] z-50">
+<div class="absolute right-0 top-full hidden group-hover:flex flex-col bg-surface-container-high border border-outline-variant/20 shadow-xl min-w-[160px] z-50">
     <a href="projectPDFs/CV_OikonomidisK_greek.pdf" target="_blank" class="px-5 py-3 font-label text-xs uppercase tracking-widest text-on-surface hover:bg-primary hover:text-on-primary transition-colors">Ελληνικά</a>
     <a href="docs/CV_Oikonomidis_EN.pdf" target="_blank" class="px-5 py-3 font-label text-xs uppercase tracking-widest text-on-surface hover:bg-primary hover:text-on-primary transition-colors">English</a>
 </div>
@@ -119,7 +120,7 @@
 <span class="text-on-surface-variant mb-1">Course</span>
 <span class="text-on-surface mb-4">Energy Management Systems</span>
 <span class="text-on-surface-variant mb-1">Status</span>
-<span class="text-yellow-400">In Progress</span>
+<span class="text-primary">Completed</span>
 </div>
 </header>
 
@@ -228,35 +229,43 @@
 </section>
 
 <section>
-<h2 class="font-headline text-3xl mb-8 text-on-surface">Implementation Plan</h2>
+<h2 class="font-headline text-3xl mb-8 text-on-surface">Implementation Steps</h2>
 <div class="space-y-6 text-on-surface-variant leading-relaxed">
-<p>The project follows a structured implementation plan:</p>
+<p>The project was completed across four milestones, building the full system in MATLAB/Simulink:</p>
 <div class="space-y-4 mt-4">
 <div class="flex gap-4 items-start">
 <span class="font-label text-primary text-xs mt-1">01</span>
-<p class="text-sm">Mathematical modeling of PEM fuel cell using equations (1)–(8) from the reference paper in Simulink.</p>
+<p class="text-sm">Mathematical modeling of the PEM fuel cell stack using the Mann empirical model (Nernst voltage, activation, ohmic, and concentration losses), reproducing the paper's voltage-current and power curves — starting voltage 64.29 V, dropping to 37.42 V at maximum current.</p>
 </div>
 <div class="flex gap-4 items-start">
 <span class="font-label text-primary text-xs mt-1">02</span>
-<p class="text-sm">Design of the DC-DC boost converter with PI controller in Simulink.</p>
+<p class="text-sm">Design of the DC-DC boost converter (IGBT-based) with a PI controller and low-pass output filter, targeting a stable 100 V DC output.</p>
 </div>
 <div class="flex gap-4 items-start">
 <span class="font-label text-primary text-xs mt-1">03</span>
-<p class="text-sm">Implementation of the switch manager control algorithm for dynamic fuel cell activation.</p>
+<p class="text-sm">Implementation of the switch manager / controller that activates the required number of fuel cell stacks (1–5) based on measured load power.</p>
 </div>
 <div class="flex gap-4 items-start">
 <span class="font-label text-primary text-xs mt-1">04</span>
-<p class="text-sm">Design of both single and parallel PEM fuel cell configurations in Simulink.</p>
-</div>
-<div class="flex gap-4 items-start">
-<span class="font-label text-primary text-xs mt-1">05</span>
-<p class="text-sm">PSO optimization of PI controller parameters (Kp, Ki) using four objective functions (ISE, ISTE, IAE, ITAE).</p>
-</div>
-<div class="flex gap-4 items-start">
-<span class="font-label text-primary text-xs mt-1">06</span>
-<p class="text-sm">Simulation under variable loads and comparison of single vs. parallel performance (hydrogen consumption, voltage oscillation, overshoot, settling time).</p>
+<p class="text-sm">Simulation under variable loads (1–6 kW) with PSO-tuned PI parameters, eliminating the output voltage oscillations present before optimization and achieving a stable steady state near 100 V.</p>
 </div>
 </div>
+</div>
+</section>
+
+<section>
+<h2 class="font-headline text-3xl mb-8 text-on-surface">Results &amp; Conclusions</h2>
+<div class="space-y-6 text-on-surface-variant leading-relaxed">
+<p>
+    The completed system successfully delivers a stable DC output voltage using only a single boost converter, while dynamically responding to changes in both load and power supply. Before PSO tuning, the output exhibited a persistent ~10 Hz oscillation of ±10% around the target; after applying the PSO-optimized PI parameters, these oscillations were eliminated across all tested loads.
+</p>
+<div class="bg-surface-container-highest p-6 border-l-2 border-primary">
+<p class="font-label text-xs uppercase tracking-widest text-on-surface mb-2">Key Takeaways:</p>
+<p class="italic text-sm">Fuel cells can power loads with a stable DC voltage without needing multiple DC-DC converters, dramatically reducing installation cost. The parallel, independently-switchable architecture makes the system flexible and scalable, and the PI controller's tuning proved not just desirable but essential for stable operation.</p>
+</div>
+<p>
+    The report also identifies future improvements: a multi-phase converter for higher voltage step-up and reduced oscillation, more advanced control (PID, Fuzzy Logic, or Neural Networks) given the PI controller's sensitivity, and a more sophisticated stack-activation logic that accounts for branch efficiency, wear, and fuel availability.
+</p>
 </div>
 </section>
 </div>
@@ -269,19 +278,14 @@
 <div class="absolute top-0 right-0 p-4">
 <span class="material-symbols-outlined text-outline/30 text-4xl">file_download</span>
 </div>
-<h3 class="font-headline text-2xl mb-6 italic">Project Reports</h3>
+<h3 class="font-headline text-2xl mb-6 italic">Project Report</h3>
 
-<!-- Milestone 1 Report — Working -->
-<a href="projectPDFs/PEMFCOptimizationReport1.pdf" target="_blank" class="group block w-full bg-primary text-on-primary py-5 text-center font-label text-xs uppercase tracking-widest hover:bg-primary-fixed-dim transition-all mb-4">
-                        Milestone 1 — Analysis &amp; Design (PDF)
+<!-- Final Report — Working -->
+<a href="projectPDFs/PEMFCFinalReport.pdf" target="_blank" class="group block w-full bg-primary text-on-primary py-5 text-center font-label text-xs uppercase tracking-widest hover:bg-primary-fixed-dim transition-all">
+                        View Final Report (PDF)
                         <span class="inline-block ml-2 group-hover:translate-x-1 transition-transform">&rarr;</span>
 </a>
-
-<!-- Final Report — Not ready -->
-<div class="block w-full bg-surface-container-highest text-outline py-5 text-center font-label text-xs uppercase tracking-widest cursor-not-allowed opacity-50">
-                        Final Report — Coming Soon
-</div>
-<p class="text-[10px] text-slate-500 font-label uppercase tracking-widest mt-3 text-center">Final report will be available upon project completion.</p>
+<p class="text-[10px] text-slate-500 font-label uppercase tracking-widest mt-3 text-center">Complete report with simulation results and analysis.</p>
 </div>
 
 <!-- Technologies Used -->
